@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>SecureSite Guard</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        width: 320px;
+        padding: 12px;
+      }
+      h2 {
+        margin: 0 0 8px 0;
+        font-size: 16px;
+      }
+      label {
+        display: block;
+        margin-top: 8px;
+        font-weight: 600;
+      }
+      input[type="text"] {
+        width: 100%;
+        padding: 6px;
+        margin-top: 6px;
+        box-sizing: border-box;
+      }
+      .row {
+        margin-top: 10px;
+      }
+      button {
+        margin-top: 10px;
+        padding: 8px 10px;
+        border-radius: 6px;
+        background: #2d6cdf;
+        color: white;
+        border: none;
+        cursor: pointer;
+      }
+      small {
+        color: #666;
+        display: block;
+        margin-top: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>SecureSite Guard</h2>
+    <div id="status">Loading settings...</div>
+
+    <label>
+      <input type="checkbox" id="enableStrength" /> Enable password strength
+      check
+    </label>
+
+    <label>
+      <input type="checkbox" id="enableBreach" /> Enable breach check (HIBP
+      k-anonymity)
+    </label>
+
+    <label>Model server (optional)</label>
+    <input
+      type="text"
+      id="modelServer"
+      placeholder="https://your-server.example/predict"
+    />
+    <small
+      >Leave blank to use local heuristics only. Server must accept JSON {
+      features } and return { phishing_prob }.</small
+    >
+
+    <div class="row">
+      <button id="saveBtn">Save</button>
+      <button id="resetBtn" style="background: #777; margin-left: 8px">
+        Reset
+      </button>
+    </div>
+
+    <div style="margin-top: 12px">
+      <strong>Quick tips</strong>
+      <ul>
+        <li>Use a password manager and unique passwords.</li>
+        <li>Enable Multi-Factor Authentication where possible.</li>
+        <li>Do not enter passwords on pages flagged as suspicious.</li>
+      </ul>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
